@@ -1,0 +1,1 @@
+[{"venue":"Bybit","key":"FET","url":"https://api.bybit.com/v5/market/funding/history?category=linear&symbol=FETUSDT&endTime=1798416120000&limit=200","at":1798418190788,"error":"ValueError('out of bounds')"}]

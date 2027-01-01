@@ -1,0 +1,166 @@
+Personal USDe · 2026-12-28 交付清单
+
+先读哪一份
+
+最快的方式是下载单文件阅读版 Personal-USDe-V2-阅读版-20261228.zip。解压后打开 V2-先看这里.html。包含所有 420 份研究输出和正文附件，不含 v2data/ 原始档案。
+https://drive.google.com/file/d/1SCINENTzNad6Ec4xgPp6Hj2X9lKdELjW/view
+
+1. 手机上先看 V2-研究简报.pdf 和 V2-轮动复核.pdf，第二份补充并修正第一份第 7 页的收益解读。最新的分钟行情复核、固定金额 PT 查询和预警检验见最终交互版或 V2-研究报告.md。
+2. 需要原始数据和全量复现时，请在完整包分片目录下载 .001 到 .006、parts.json 和 00-还原说明.md。按说明合并或用 7-Zip 打开 .001。解压到一个较短的新路径，再打开 V2-先看这里.html。单独下载 HTML 能阅读正文和操作图表，查阅附件请保持解压后的目录结构。V2-使用说明.md 有离线验收命令。
+3. 只给 Muse 交接时取 Muse-USDe-交付包-20261228.zip。解压先看 先交给Muse.md，再在自己的 VM 做 24 小时只读验收。无需同时运行 Windows 电脑。没有为你登录、部署、交易或转账。
+4. V1 和早期预览保留供追溯。预览不含最后的检查和结果，正式交接使用标有 20261228 的文件。个人原始需求另存为 personal_usde.md。
+
+本版范围
+
+完整原始数据、代码、结果、界面和证据包共 536,582,426 字节，6 份可拼回一个 ZIP。
+https://drive.google.com/drive/folders/1DQvjSByx28sl9mpXnWazztaVyj3fT7vE
+本机 Downloads 中另有完全相同的单个 Personal-USDe-V2-20261228.zip。
+研究分支本地提交 802c338e771640d19616d09baf00e9704e3773ae
+完整 ZIP SHA-256  67741c7e807c1325fcd9aa66dfeba0122d73b8388729944061169f376f5806d6
+Muse ZIP SHA-256  43bc91961f38ea73e5629aafe7a00828dd1b0e163e18484b2f1f90a55f0712b8
+完整包内共 26915 个文件，V2-校验清单.sha256 不包含自身。
+研究与实盘分离，外部数据、公开观察与模拟成交不保证未来收益、预警送达或避免强平。当前未接任何真实账户。完整测试、已修正的错误和缺口记录在 v2evidence/acceptance.md 及下文。
+
+这次最值得自己核对的数字
+
+1. 这 33 个完整月看的是持有 sUSDe 份额可换回的 USDe。单月折年到 13% 的有 6 个，均在 2024 年。按 USDe 等于一美元比较，仅 2026 年 2 月和 3 月落后 13 周短券代理。按可见二级市场、冷却等待、买卖各 13 bp 加 5 美元固定费用，5,000 美元情景在 31 个可比单月窗口中有 25 个落后。窗口相互重叠，应分别理解。见正文第 02–05 节与 realized_months.csv、holder_cost_windows.csv。
+2. 允许不持仓。按 5 倍标记价、保留 10% 现金、计入双倍维持、稳定币折扣、扣费和退出缓冲，示例 5,000 美元本金的空头名义上界约 785.57 美元。名义费率 13% 对全部本金的毛贡献仅约 2.04%，空闲现金收入和实际损耗需另算。上界没有额外余量，绝非下单数量。详见第 06 节和 capital_grid.csv。
+3. 更宽的速度预警在 283 个达到模拟压力线的币日中，有 21 个没留下超过 5 分钟。信号发布、传递和成交还要花时间。它可以提醒人工检查，不能作为免强平条件。另估计约 38,066 个报警币日当天未触这条线。时钟和样本口径见第 09 节与 sentinel_summary.csv。
+4. 近三年 10 笔轮动的模型终值只比短券多 64.05 美元。第一笔 INJ 贡献 89.34%。去掉最大两笔贡献，差额为负 12.18 美元。2025 年以来开仓的 7 笔合计差额为负 28.29 美元。这是对原路径的事后归因。现货盘口不全，不能认定按模型价能成交。详见 reprice_ledger.csv。
+5. 12 月 27 日四个市场的 16 份 BTC 和 ETH 同币反向交割合约，入场盘口毛折年全部落后相近到期的短券代理。最接近的仍差约 0.24 个百分点。仅限那次异步报价。优先验证这种结构能否减少单针风险，不能由此推导现在就有值得做的交易。见 curve_terms.csv。
+6. 交易所公开观察覆盖面、实际可交易集合和历史回测集合各不相同。10 个场所共 2,732 个平台代码组合，覆盖 582 个不同代码。未核实的同名合约、下架历史、实际可用产品和缺失行情不视为可交易。其余市场及覆盖限制见第 16 节。
+
+本次没有指定本金。全部数值属于研究情景。公开资料更新于 2026 年 12 月 27 日至 28 日，完整日线至 12 月 26 日，按 UTC 计。没有承诺持续 13% 或不会爆仓。
+
+验收证据　2026-12-28 UTC
+
+仓库内的变更仅为个人研究分支新增 survival、v2data、v2results、v2evidence、v2tests、Muse-USDe 和 V2-* 文件。未覆盖 V1，也没有把研究接入 Quantbot。任务 2a799e89-2b87-4659-a547-da90d838bd0f 为输入采集与核对，e77ac36a-8766-4712-903c-97a28ec5baf7 为研究、测试和交付。运行界限为 paper_only=true、live=false、broker_submission=false。
+
+归档前的完整命令和阶段性错误在 v2evidence/acceptance.md。下列为最终运行记录。归档用的 output/ 临时脚本只在构建工作区使用，下载复核以 V2-使用说明.md 为准。
+
+• py -3 -I -X utf8 -B survival/verify.py　退出 0。26,914 项 SHA-256，一共 313 个 Markdown 本地目标。正文提取、账户情景、分钟预警、报价时差、固定金额 PT 及深度交叉检查通过。
+• py -3 -X utf8 -B -u -m survival.reproduce --new output/acceptance71，接着 compare(ROOT/'output/acceptance71', ROOT/'v2results')　退出 0。Windows CPython 3.14.4 生成 420 个结果，逐字节相同。首次提前启动的全量重算曾因最后 4 个预警结果当时不齐而返回 1。完成 2,505 个标记分钟档案的核验后重做，未放宽精度或跳过这 4 项。
+• git diff --cached --check 与 py -3 -X utf8 -B -u output/pack_v2.py 的 index、all、after 分别退出 0。新增 26,649 个文件。完整压缩包实解后与源目录逐一比对，共 26,915 份，解压内容为 597,707,541 字节。
+• 在独立解压目录依次执行 py -3 -I -X utf8 survival/verify.py、py -3 -X utf8 -m research.verify、py -3 -X utf8 -m survival.reader --verify、py -3 -X utf8 -m unittest discover -q -s v2tests。退出均为 0。V2 共 436 项测试，V1 另有 265 个摘要。原有 48 项 V1 测试和 292 项 Muse 测试分别通过。
+• 在该解压目录另行执行 py -3 -B -X utf8 -u -m survival.reproduce 和 py -3 -B -X utf8 -m research.reproduce，退出均为 0。V2 的 331 份 CSV 与 89 份 JSON 按字节一致。V1 的 15 份派生输出和离线 HTML 按字节一致。
+• 3.11.15 与 3.14.4 分别通过 436 项 V2 测试。另在 3.11.15 分两批重建 416 加 4 份结果。最后的 -m survival.reproduce --new output/remaining73 --stages sentinel 及逐项对照均退出 0。420 份中 341 份逐字节相同，79 份仅有浮点尾差，共 9,740 处，最大 |a−b|/max(1,|a|,|b|) 为 2×10⁻¹²。需要逐字节重建时使用上述 3.14.4 环境。
+• 追加独立核算用 py -3 -I -X utf8 -B -，第一次退出 1。临时核对时误选无冷却对照组，并把日内切分的利息直接复乘。改用 delayed=True 和整段实际现金路径，直接读取 t_bill.json.gz 的前一日可得报价逐日计息后退出 0。独立解压目录重算实际金额也通过。简化计息与完整算法的最大逐笔差额不到 0.000028 美元。研究包采用原有完整算法。
+• Google Drive 插件初次单文件上传在调用前报 HTTP 413，536,582,426 字节超过其 100 MiB 限制。改为 6 份按顺序原样切分的数据。py -3 -X utf8 -B output/drive_split.py、00-还原说明.md 中的 PowerShell 和 Python 方法都实测退出 0，两个路径分别还原出相同长度和整包 SHA-256。文件夹已核实为私人所有，6 份、索引和说明均已核对文件名、字节数、MD5 及 SHA-256。
+• py -3 -X utf8 -B -u output/reader_zip.py 和阅读版解压后的 py -3 -X utf8 -B -m survival.reader --verify 均退出 0。保留 1,050 个原文件，另加两份说明及摘要文件。323 个附件目标可用。已单独比对公开交付文件和 Muse 包。
+• 四个 ZIP 交叉检查退出 0。阅读版和完整版的 1,050 个共同文件逐字节匹配。独立 Muse 包的 98 个文件以及 V1 的 266 个文件都与完整归档内容相同。阅读版中再运行 verify_pack.py 以及交接单里的 --plan 均退出 0，核对 97 个摘要。8 个计划通道含 5 路公开市场及 3 个待配置账户。结果 started=false、orders_allowed=false，未创建观察目录。
+• 公开监测有真实缺口。8 小时 20 分钟的检查中至少一路缺失或双腿时差超限约 2.67%。另有 34,560 条反向报价观察中 11,582 条未核实。一次多路测试因 SOLUSD 双腿错时等原因返回 2，重启前后 43.032 秒记为未观察。未把这些时间补零或当作无风险。私有 VM 上真实 24 小时、账户权限、消息送达以及真实成交仍未验证。
+
+交给 Muse 时可以复制这段话
+
+请在你的常开 VM 上解压 Muse-USDe-交付包-20261228.zip，先通读 先交给Muse.md，核验摘要和依赖。先运行 --plan，再按可用权限完成连续 24 小时只读观察，报告异常、时钟、断流、估算强平距离、两腿错配和期末回执。原始账户资料只保留在私有 VM。无需交易权限，不下单、不划转、不自动补仓。不能读取的账户列为未知，不能把中断当作零风险。
+
+本地 git commit 与验收后 git status / git diff --check 退出 0。分支 research/usde-survival-v2 仅本地提交，未发布到远程仓库。
+
+文件校验与下载页
+
+在 Windows PowerShell 使用 Get-FileHash -Algorithm SHA256 -LiteralPath 后面加下载文件的完整路径核对。以下是交付时逐文件与私人云盘核对的名称、字节数、SHA-256 和链接。
+
+personal_usde.md
+字节数 7843
+3aa534c6434d0aa1d98c44bc283f21c521c209eee376c4771bc6ee9dc7082f99
+https://docs.google.com/document/d/1ApmhCzCfE2JwbAfoT78bS-kg8NcE9g5P/edit
+
+Personal-USDe-20261227.zip
+字节数 3609108
+f3327edd949053e02689619899044e88a01d8beb7558587282e5a65b170b6669
+https://drive.google.com/file/d/1nQ95fw9kR-GK73tefRcRy5Oy22PP0xwi/view
+
+V2-研究简报.pdf
+字节数 804931
+a2c855f5942ecdecad1620a4acb930fa61b1949bed0ac767a66b899f7797a0f0
+https://drive.google.com/file/d/1khQdik7OiSVwl09KQYuyGuNMaMKkllWz/view
+
+V2-轮动复核.pdf
+字节数 350194
+0169e1a33f52abb5215e5afda56f670311d6b1503da51d39c4df9b7adbd11849
+https://drive.google.com/file/d/1jquOcTK9B5Xf34y9wWgNV8T_m31jelu4/view
+
+V2-先看这里.html
+字节数 831111
+8f6910c75e1bc88314734be0a97415c52fe9f49e910a0d4a8e823d8f653da000
+https://drive.google.com/file/d/1jMlwhlarwcnovsOEv3-gne-dlG1vC2y3/view
+
+V2-研究报告.md
+字节数 270673
+e8ee80c3d7e3d67d232226f39d89849b2ee0c3a672b55bb518d5dc3652d558a2
+https://docs.google.com/document/d/1DsQGjXMyY0bQa7SWZzJcVYMm5RIR2Pny/edit
+
+V2-使用说明.md
+字节数 10750
+24d1a58134df6274750f57efd7f9ef7f096c0b1b6bd2bc95ed6276ef2aa0cf9e
+https://docs.google.com/document/d/1kCkALwkXid1nzf2e5QjnESf80o6ioQrU/edit
+
+V2-资料索引.md
+字节数 71307
+ae3b16b244835ae26fc771abab1ed43423dfbe85096b754209a1d5861cd23bf8
+https://docs.google.com/document/d/1LTbU-CDZtC8vuGaS-aMJu3ut2qXdThbU/edit
+
+V2-校验清单.sha256
+字节数 2917742
+64db16e974bb06f34b7df471605ae75eb251ca85f93989f8c09a2f924d53274f
+https://drive.google.com/file/d/12PMTaL8e-hUfT7Xy-mAlg6mRANyVQy6u/view
+
+Muse-USDe-交付包-20261228.zip
+字节数 541139
+43bc91961f38ea73e5629aafe7a00828dd1b0e163e18484b2f1f90a55f0712b8
+https://drive.google.com/file/d/17FgKl_SVt3qcVJUmPSd51UpZ12jm9-pW/view
+
+Personal-USDe-V2-阅读版-20261228.zip
+字节数 21459436
+ac49f4ec8fc81937abdd9d7ea77fa7b01231f2c154b5d5a5d97ead17cbd43e79
+https://drive.google.com/file/d/1SCINENTzNad6Ec4xgPp6Hj2X9lKdELjW/view
+
+00-还原说明.md
+字节数 2942
+4155f1e444e60213ffeea906c24f1f5ec85ebe8cf34fba82fd67efeacdf94af9
+https://docs.google.com/document/d/1c2A2GY665wKIDLOnYE6fFQ9-QmT9-fTt/edit
+
+parts.json
+字节数 1213
+3c1cb6ca60c0754569acff5b051077aabea4968cc88232f33228fa2ac6a6db62
+https://drive.google.com/file/d/1vuFbLLsobhEYqPden6i8jOjr4mUWG9g1/view
+
+Personal-USDe-V2-20261228.zip.001
+字节数 90177536
+8248d2a83b1dfe2dac9a2aefe19836022d686b01cc7d93df2eae9536bf84a622
+https://drive.google.com/file/d/13s93xOyn6EFPBMoCE9aYvW9k8GDcoya_/view
+
+Personal-USDe-V2-20261228.zip.002
+字节数 90177536
+2c3e867b86dff79b246d9625fa4d60da022e1510da52bacc27f024a69785bbb8
+https://drive.google.com/file/d/10Ip5mtGX_fNJyk8_2nMl-NJ3hDLxjEQl/view
+
+Personal-USDe-V2-20261228.zip.003
+字节数 90177536
+321b3f11fe5d8e753218ff8acf34844d9da1dab924b613645d27f2609fce9913
+https://drive.google.com/file/d/1rT1VlQNaRIoI3nGobcU7YxQMyEKEAxeY/view
+
+Personal-USDe-V2-20261228.zip.004
+字节数 90177536
+8849945701b215a199423fce9b11d6fafd1f6ec03d5e3e789e01177aef19537d
+https://drive.google.com/file/d/1YdgMdhcu0hRJRhiQk1Ef6OcHyZmD3R4j/view
+
+Personal-USDe-V2-20261228.zip.005
+字节数 90177536
+657489b9f609e077d1c07b72e0ac8ef3fb5686737d9bcf2d891b0947acb87250
+https://drive.google.com/file/d/1JamutYO9Efg_UKl7F0IQjuM6jo1J8bE4/view
+
+Personal-USDe-V2-20261228.zip.006
+字节数 85694746
+18814a056a39a6c552a95a80ee5f847703a216375c9a425059c8c310e183fa7c
+https://drive.google.com/file/d/14NfSrT58bjMT5qqEOA6PQgRR6HL4hJV1/view
+
+预览存档 / Muse-USDe-预览.zip
+字节数 498874
+47fcc494dcbb0e8af06a9b91cba2d41129afd59536224211cf05b9a14a148ffb
+https://drive.google.com/file/d/16Z1i4xxz052OZm5Sanu9JByoBckTZ5n2/view
+
+预览存档 / USDe-研究预览.html
+字节数 593633
+a92eb83753a6c6f478984cdf4ee6e6c203e4077a38e5f3d1b6f2f57a482a63d6
+https://drive.google.com/file/d/1ZsBtyi-bpXRQciAPqOwTII6EeFpLkLKR/view

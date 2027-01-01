@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>个人版 USDe 研究 | 收益、清算与退出</title>
+<style>@@CSS@@</style>
+</head>
+<body id="home">
+<a href="#main" class="skip">前往主要内容</a>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home" aria-label="USDe 研究首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h7l3 4 4-8 4 16 3-6h4M4 23h7l3-4 4 7 4-8 3 5h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>USDe <span>研究 02</span></a>
+  <nav aria-label="页内导航"><a href="#returns">收益</a><a href="#budget">压力预算</a><a href="#incident">秒级回放</a><a href="#market">查币</a><a href="#study">全文</a><a href="#refs">来源</a></nav>
+  <a href="V2-研究简报.pdf" class="pdf">简报 PDF ↗</a>
+ </div>
+</header>
+<main id="main">
+<div class="wrap">
+ <section class="hero">
+  <div>
+   <div class="kicker"><span class="dot"></span> 2024.03 — 2026.12　·　个人期现套利研究</div>
+   <h1>一根针过后，<br>对冲还在吗？</h1>
+   <p class="lead">等量现货能对冲涨跌，空单仍需满足保证金要求。现货浮盈如果不能及时计入抵押，急涨时空单可能先被强平。</p>
+   <div class="actions"><a href="#budget" class="cta">算一笔压力预算 <span>↓</span></a><a class="under" href="#c01">看选择顺序 ↗</a></div>
+  </div>
+  <div class="front">
+   <div class="barTitle"><b>小额交易，先看尾部</b><span>币安 · 历史标记</span></div>
+   <div class="big"><strong>11</strong><small>/ 173</small></div>
+   <div class="stripe" id="stripe" aria-hidden="true"></div>
+   <p>在核对过的翻倍币日中，11 次在同一分钟首次跨过前收的 1.50 倍和 1.8404 倍。分钟收完再提醒，可能已经来不及。</p>
+   <a href="#alertLens">比较报警提前量和次数 →</a>
+  </div>
+ </section>
+ <div class="policy"><b>如何读这份研究</b><p>以总本金衡量，允许全程空仓。<strong>13% 是历史参照。</strong> 约 $100 的轮动按历史盘口重估，有完整记录的 7 笔都落后短券。2024 年 3 笔缺现货盘口。<a href="V2-轮动复核.pdf">两页复核 ↗</a>　本页离线，外链需联网，附表需完整解压。</p></div>
+ <noscript><p class="caution">交互工具需要浏览器允许本地脚本，可直接下拉阅读全文或查看简报。</p></noscript>
+
+ <section class="block" id="returns">
+  <div class="eyebrow">01　收益来源</div>
+  <h2>高回报集中在哪些月份？</h2>
+  <p class="sub">对比同一份 sUSDe 的兑换值、美国 13 周国库券利率代理与空头实收资金费。可切换口径，查看每月明细。</p>
+  <div class="panel">
+   <div class="tools">
+    <div class="legend"><span class="mint">sUSDe 份额</span><span class="gold">短券代理</span><span class="blue" id="fundLegend">BTC / ETH 资金费</span></div>
+    <div class="seg" id="returnMode" role="group" aria-label="选择收益口径"><button type="button" data-mode="apy" aria-pressed="true">月度折年</button><button type="button" data-mode="monthly" aria-pressed="false">当月收益</button><button type="button" data-mode="nav" aria-pressed="false">累计收益</button></div>
+   </div>
+   <div id="monthChart" class="chart"></div>
+   <label class="range" for="month"><span>2024.03</span><input id="month" type="range" min="0" max="32" value="1" step="1" aria-label="选择月份"><span>2026.11</span></label>
+   <div class="readout" id="monthData" aria-live="polite"></div>
+   <p class="note" id="monthlyNote"></p>
+  </div>
+  <div class="insights">
+   <div><b>6 个月</b><p>33 个完整月中，份额回报折年达到 13% 的 6 个月都在 2024 年。其间 BTC 有 3 个月收跌。</p><a href="#c02">看分配和分母 →</a></div>
+   <div><b>11.18% 与 3.61%</b><p>BTC 月涨至少 10% 与月跌至少 10% 时，两币实结费率简单折年的月均值。协议规模无法单独解释差异。</p><a href="#c03">看牛熊拆解 →</a></div>
+   <div><b>25 / 31 个月</b><p>按当时冷却和场内价格买入再赎回，$5,000、每边 13 bp 加固定费共 $5 的月度情景中，落后短券的次数。</p><a href="#c04">看持有人实际成本 →</a></div>
+  </div>
+ </section>
+
+ <section class="block" id="budget">
+  <div class="eyebrow">02　小账户压力预算</div>
+  <h2>能扛住多高的标记价，值得为此押多少钱？</h2>
+  <p class="sub">线性空单配等量现货。假设现货不抵保证金、来不及补钱。先按价格冲击留出空腿保证金，再按整组失效最多损失的金额限制名义额。可输入自己的假设。</p>
+  <div class="planner">
+   <div class="controls panel">
+    <div class="barTitle"><b>情景假设</b><button class="plain" type="button" id="reset">恢复示例</button></div>
+    <div class="inputs">
+     <label>总本金（美元）<input type="number" id="capital" min="1" max="100000000" step="0.01" value="5000"></label>
+     <label>同一事故损失预算（%）<input type="number" id="risk" min="0" max="100" step="0.01" value="2"></label>
+     <label>标记涨到入价的倍数<input type="number" id="shock" min="1" max="100" step="0.01" value="5"></label>
+     <label>预计持有天数<input type="number" id="days" min="1" max="366" step="1" value="28"></label>
+     <label>毛资金费简单年率（%）<input type="number" id="gross" min="-1000" max="1000" step="0.01" value="13"></label>
+     <label>可得现金年率（%）<input type="number" id="cash" min="0" max="100" step="0.01" value="4"></label>
+     <label>全程总成本（bp）<input type="number" id="friction" min="15.5" max="10000" step="0.1" value="72"></label>
+     <label>基差收敛收益（bp）<input type="number" id="basis" min="-10000" max="10000" step="0.1" value="0"></label>
+    </div>
+    <details><summary>其他占款、最低面值与单位</summary>
+     <div class="inputs">
+      <label>同一事故已有风险（美元）<input type="number" id="other" min="0" max="100000000" value="0" step="0.01"></label>
+      <label>保留场外比例（%）<input type="number" id="reserve" min="0" max="100" step="0.01" value="10"></label>
+      <label>等量现货价 / 合约入价<input type="number" id="ratio" min="0.01" max="100" value="1" step="0.0001"></label>
+      <label>额外冗余（bp）<input type="number" id="buffer" min="0" max="10000" value="200" step="0.1"></label>
+      <label>最小面值（美元）<input type="number" id="minimum" min="0" value="0" max="100000000" step="0.01"></label>
+      <label>面值步长（美元）<input type="number" id="lot" min="0.01" value="1" max="100000000" step="0.01"></label>
+     </div>
+    </details>
+    <p class="note">1 bp = 0.01%。总成本含开平双腿、滑点、换汇及其他费用，已含入场占款 15.5 bp。冲到 5 倍即上涨 400%。</p>
+   </div>
+   <div class="answer panel" id="result" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+   <div class="barTitle"><b>只改冲高倍数，其余条件相同</b><a href="#c06">核对公式 →</a></div>
+   <div id="budgetTable" class="scroll" tabindex="0" role="region" aria-label="冲高敏感度表"></div>
+   <p class="note">每 $1 空单需另存 [1.115 × 冲高倍数 − 0.99] ÷ 0.97，再加额外冗余并向上取至六位。维持率假设 5%，目标覆盖两倍，另计极端退出 1.5% 和应付扣款 1%。不把事故成本当成日常已支付费用。<a href="Muse-USDe/风险预算.md">命令行精确复算 ↗</a></p>
+  </div>
+  <p class="caution"><b>上限有条件。</b> 只有没有借款、没有共享或自动追加保证金且损失不能追索其他资产时，整组损失预算的假设才成立。档位、交易单位、折扣、流动性和账户模式尚未核实。正的情景差额也不构成开仓依据。</p>
+  <div class="panel" id="creditPlay">
+   <div class="barTitle"><b>用 77 个极端币日检验现货抵押</b><a href="#c09">核对触线假设 →</a></div>
+   <p class="note">独立历史实验。假设空单与现货等量，现货能在同一风险账户实时抵押。改变认可率和估值方式，查看哪些币日即使价格按最有利的顺序变动，仍会触及模型线。</p>
+   <div class="inputs creditInputs">
+    <label>现货认可率<select id="creditRate">
+     <option value="0">不计入</option><option value="50">50%</option><option value="68">68%</option><option value="80" selected>80%</option><option value="90">90%</option><option value="98">98%</option><option value="100">100%</option>
+    </select></label>
+    <label>标记超过入价 1.5 倍后<select id="creditCut"><option value="0">保持原值</option><option value="20">减 20 个百分点</option></select></label>
+    <label>估值参照<select id="creditAsset">
+     <option value="index/0">同分钟合约指数</option><option value="index/1">指数限于前 1 分钟低点</option><option value="index/5">指数限于前 5 分钟低点</option><option value="spot/0">同分钟现货成交</option>
+    </select></label>
+    <label>每 $1 空单另备稳定币<select id="creditPad"><option value="1">$1.00</option><option value="1.55">$1.55</option><option value="4.73">$4.73</option></select></label>
+    <label>维持额目标（按 5%）<select id="creditK"><option value="1">1 倍</option><option value="2">2 倍</option></select></label>
+    <label>样本范围<select id="creditFilter"><option value="0">全部 77 个币日</option><option value="1">剔除已知公告后 4 例</option></select></label>
+   </div>
+   <div id="creditSummary" class="readout" aria-live="polite"></div>
+   <div id="creditStrip" aria-hidden="true"></div>
+   <p class="note" id="creditText"></p>
+   <div class="scroll" tabindex="0" role="region" aria-label="需要关注的币日" id="creditCases"></div>
+   <p class="note">下界用每分钟的最高估值，超过上界才足以覆盖该日所有已知压力。等号算触线，表内百分比经四舍五入。既有缺口又能证明确实触线时，归入必触线。公告剔除是事后敏感度检验。<a href="v2results/collateral_path_days.csv">逐日数据 ↗</a></p>
+  </div>
+ </section>
+ <section class="block" id="incident">
+  <div class="eyebrow">03　空单消失后的风险</div>
+  <h2>TUT 的 1,000 秒</h2>
+  <p class="sub">2026 年 8 月 9 日。币安标记在 07:10 UTC 这一分钟突破模型压力线。假设空单保证金全部损失，从 07:11:00 起比较卖出现货的时间差。</p>
+  <div class="panel">
+   <div class="tools">
+    <div class="legend"><span class="mint">现货主动卖出均价</span><span class="blue">主动卖出金额</span></div>
+    <div class="seg" id="scale" role="group" aria-label="回放的时间范围"><button type="button" data-span="1000" aria-pressed="true">完整窗口</button><button type="button" data-span="240" aria-pressed="false">前 4 分钟</button></div>
+   </div>
+   <div id="tutChart" class="chart"></div>
+   <label class="range" for="second"><span>07:10:00</span><input id="second" type="range" min="0" max="999" step="1" value="120" aria-label="所选 UTC 秒"><span id="lastSec">07:26:39</span></label>
+   <div id="secondData" class="readout" aria-live="polite"></div>
+   <p class="note">浅橙色是 Bitget 公告中的受影响区间，只用来核对时钟。竖虚线是比较起点。秒价取主动卖出金额除以币数，无卖出时留空。柱高表示每秒主动卖出金额，按平方根缩放。<a href="#c09">核查原始数据和事件说明 →</a></p>
+  </div>
+  <div class="panel" id="clock">
+   <div class="barTitle"><b>额外等待多久才卖出现货？</b><span>每段五秒</span></div>
+   <div class="delays" id="delays" role="group" aria-label="延迟出售秒数"></div>
+   <div class="readout" id="delayData" aria-live="polite"></div>
+   <p class="note" id="delayNote"></p>
+   <p class="note">此处沿用第 09 节独立压力样本。额外稳定保证金为入场名义的 1.55 倍，90% 总资金用于双腿和入场费。卖出另扣 50 bp 滑点、10 bp 费用。与上方计算器分开。实际清算时刻、卖出价格和可成交数量未知。</p>
+  </div>
+ <div class="panel" id="alertLens">
+   <h3>报警能给你留够时间吗？</h3>
+   <p class="note">币安 401,105 个有前收标记的币日。先选希望避开的压力线，再选从发出提示到首次触线要留多久。横条显示当日触线的币日里，有多少在触线前留够了时间。倍数按前一 UTC 日收盘价计算，与 TUT 回放分开。</p>
+   <div class="inputs">
+    <label>目标压力线<select id="alarmLevel">
+     <option value="margin_100">前收的 1.8404 倍</option>
+     <option value="two">前收的 2 倍</option>
+     <option value="margin_155">前收的 2.3413 倍</option>
+    </select></label>
+    <label>至少要留的时间<select id="alarmWait">
+     <option value="0">超过 1 分钟</option><option value="1" selected>超过 5 分钟</option><option value="2">超过 15 分钟</option>
+    </select></label>
+   </div>
+   <div class="alarmHead" aria-hidden="true"><span>首次报警条件</span><span>有足够提前量 / 触线币日</span><span>报警后当日未触线</span></div>
+   <div id="alarmBars" role="list" aria-label="三种提醒条件下，够早的提醒和未触线提醒"></div>
+   <p class="bookOutcome" id="alarmText" role="status"></p>
+   <p class="note">“加速”指 5 分钟收盘涨幅至少 3%，或 60 分钟至少 10%。组合条件要求当日曾达到 1.50 倍，并在达到时或其后发生加速。每币每天只看第一次提示，等一分钟结束才知道。未触线也可能有风险，次数用来衡量盯盘负担。图中不含消息传递、成交和滑点。<a href="#c09">查看压力线公式、反弹与漏报 →</a></p>
+  </div>
+
+ </section>
+ <section class="block" id="market">
+  <div class="eyebrow">04　跨平台检索</div>
+  <h2>哪些场所有同名现货和永续？</h2>
+  <p class="sub">10 个场所，582 个代码，2,732 条组合。采样于 2026-12-27 11:16–11:18 UTC。按代码保守匹配，覆盖范围受可访问产品、合约乘数、包装资产和下市影响。</p>
+  <div class="panel">
+   <div class="search">
+    <label>币种代码<input id="symbol" type="search" value="BTC" placeholder="输入代码，或清空查看全部" autocomplete="off" maxlength="36"></label>
+    <label>场所<select id="venue"><option value="">全部场所</option></select></label>
+    <label class="check"><input type="checkbox" id="exact" checked>只看完全匹配</label>
+    <button type="button" id="showPairs" class="plain">查看全部</button>
+   </div>
+   <div class="scroll" id="pairTable" role="region" aria-label="平台与合约列表" tabindex="0"></div>
+   <div class="pager"><span id="pairCount" role="status"></span><span><button type="button" class="plain" id="pairPrev">上一页</button><button type="button" class="plain" id="pairNext">下一页</button></span></div>
+   <p class="note">入场毛差 = 永续买一 ÷ 现货卖一 − 1。时差只比较两份数据的接收结束时刻，未验证报价同时有效、深度、资产同一性、手续费、资金费或个人准入。缺口以“未知”表示。<a href="#c16">看 Coinbase、Robinhood 与 MetaMask 的区别 →</a></p>
+  </div>
+  <div class="panel" id="bookRoom">
+   <h3>单笔再小一点，进得去也出得来吗？</h3>
+   <p class="note">另一段独立观察覆盖币安、Bybit 和 OKX。12 月 27 日 16:24 至次日 00:39 UTC，100 轮共 76,925 条同名线性期现报价。试试把单笔从 $500 降到 $25。</p>
+   <div class="inputs">
+    <label>每笔原币等值<select id="bookFace"><option value="25">$25</option><option value="100" selected>$100</option><option value="500">$500</option></select></label>
+    <label>入场毛差超过<select id="bookBp"><option value="10">10 bp</option><option value="31" selected>31 bp</option><option value="72">72 bp</option></select></label>
+   </div>
+   <div id="bookBars" role="list" aria-label="逐步筛选后剩余的观察次数"></div>
+   <p class="bookOutcome" role="status" id="bookOutcome"></p>
+   <p class="note">每行都要满足前面各行的要求。条长按首行次数等比例显示。买币先扣 0.1% 的币，四个方向取同一轮能看到的一档数量。实际退出时挂量可能消失，现货和合约时钟也可能不同。这里没有核验最小手数、可用抵押或后续盈利。<a href="#c11">看成交与未配对明细 →</a></p>
+  </div>
+ </section>
+ <section class="block" id="handoff">
+  <div class="eyebrow">05　给 Muse</div>
+  <h2>把持续观察和账户核对放在一起</h2>
+  <div class="insights">
+    <div><b>先看公开市场</b><p>用公开标记、现货与永续的两面盘口、资金费和上市信号做筛查。数据断开时记录未知。保留时间戳，检查行情是否过期。</p><a href="Muse-USDe/合并观察.md">组合运行说明 ↗</a></div>
+    <div><b>可接只读账户</b><p>在 Muse 的虚拟机本地读取余额、仓位和平台提供的清算信息。把持仓变化与报价分开处理，复核是否存在未对冲的余量。</p><a href="Muse-USDe/只读账户.md">账户支持范围 ↗</a></div>
+    <div><b>人工确认异常</b><p>按事件等级提醒，发现一腿变化先核实另一腿。交付包不下单、转账或追加保证金。未连接你的账户，也未在虚拟机部署。</p><a href="Muse-USDe/先交给Muse.md">Muse 交接单 ↗</a></div>
+  </div>
+ </section>
+
+ <section id="study" class="block">
+  <div class="eyebrow">06　完整研究</div>
+  <h2>证据、方法和适用边界</h2>
+  <div class="tools"><p class="sub">所有章节已嵌入本页。用浏览器的页面查找搜索关键词。</p><a href="V2-研究报告.md" class="under">原始 Markdown ↗</a></div>
+  <div class="study">
+   <aside><details open id="toc"><summary>按问题定位</summary><div>@@TOC@@</div></details></aside>
+   <article>@@BODY@@</article>
+  </div>
+ </section>
+ <section class="block" id="refs">
+  <div class="eyebrow">07　来源与复核</div>
+  <h2>查原始资料</h2>
+  <p class="sub">@@REFS@@ 个编号，对应 @@URLS@@ 个不同链接。在线文档、费率表和产品状态可能改变。完整网址及其支持的事实保存在 <a href="V2-资料索引.md">资料索引</a>。</p>
+  <div class="panel">
+   <label>按编号、网站、标题或支持的事实查询<input id="refQuery" type="search" placeholder="例如　E01、清算、反向、TUT、Treasury" autocomplete="off" maxlength="120"></label>
+   <div id="refList"></div>
+   <div class="pager"><span id="refCount" role="status"></span><span><button type="button" class="plain" id="refPrev">上一页</button><button type="button" class="plain" id="refNext">下一页</button></span></div>
+  </div>
+ </section>
+</div>
+</main>
+<footer><div class="wrap tools"><p>Personal USDe · V2　公开市场研究与压力情景</p><a href="V2-使用说明.md">使用与复现</a><a href="先看这里.html">V1 归档</a><a href="#home">回到顶部 ↑</a></div></footer>
+<script>@@JS@@</script>
+</body>
+</html>

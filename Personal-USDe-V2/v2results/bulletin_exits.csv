@@ -1,0 +1,2 @@
+﻿filter_mode,policy,coin,start,end,hold_days,used,face,qty,exit_reason,min_buffer,max_mark,sweeps,swept_gross,proxy_events,proceeds,pnl,basis,funding,pad,fees,exit_spot,exit_perp,entry_spot,entry_perp
+publication_plus_5,rate1,STRAX,2024-03-12,2024-03-13,1,4532.415329372482,1777.013138545612,1099.438556422242,notice,1.356377050678,1.012997996123,0,0.0,0,4530.742607096299,-1.672722276183,-2.884706884341,6.527002180571,0.0,5.315017572414,1.6061965,1.61030475,1.614807,1.61629145

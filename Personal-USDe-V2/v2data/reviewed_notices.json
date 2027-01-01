@@ -1,0 +1,43 @@
+[
+  {
+    "venue": "Bybit",
+    "symbols": [
+      "INIT",
+      "CORE",
+      "SLX",
+      "MOVR"
+    ],
+    "source": "R26",
+    "date": "2026-12-25",
+    "published_by_utc": "2026-12-26T00:00:00Z",
+    "events": [
+      [
+        "2026-12-28T08:00:00Z",
+        "LENDING_SUSPENDED"
+      ],
+      [
+        "2026-12-31T08:00:00Z",
+        "BORROWING_COLLATERAL_REMOVAL"
+      ]
+    ],
+    "action": "REVIEW_BLOCK",
+    "scope": "UTA borrowing / lending and related collateral. Do not infer perpetual delisting."
+  },
+  {
+    "venue": "Bybit",
+    "symbols": [
+      "SONIC"
+    ],
+    "source": "R27",
+    "date": "2026-10",
+    "published_by_utc": "2026-10-23T00:00:00Z",
+    "events": [
+      [
+        "2026-10-22T08:00:00Z",
+        "COLLATERAL_WITHDRAWN"
+      ]
+    ],
+    "action": "REVIEW_BLOCK",
+    "scope": "No transfer of spot credit to short margin assumed."
+  }
+]

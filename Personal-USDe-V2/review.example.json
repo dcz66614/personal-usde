@@ -1,0 +1,12 @@
+{
+  "OKX:SOL": {
+    "venue": "OKX",
+    "coin": "SOL",
+    "at": 1700000000000,
+    "expires": 1700000300000,
+    "flags": [
+      "UNVERIFIED_ANNOUNCEMENT"
+    ],
+    "evidence": "Expired test fixture only. No external or account access."
+  }
+}

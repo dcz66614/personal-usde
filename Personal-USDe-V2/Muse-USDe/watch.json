@@ -1,0 +1,30 @@
+{
+  "inverse": [
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "linear": [
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "reference": [
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "thresholds": {
+    "basis": 0.01,
+    "mark_index": 0.006,
+    "stablecoin": 0.005,
+    "rise_5s": 0.02,
+    "rise_60s": 0.05,
+    "oi_5m": 0.12,
+    "wide_bp": 20,
+    "negative_rate": -0.0005,
+    "near_funding_minutes": 30
+  },
+  "paper": [],
+  "acknowledged_news": []
+}

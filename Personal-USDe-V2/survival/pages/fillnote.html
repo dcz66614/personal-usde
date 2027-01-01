@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><title>4.87% 经得住逐笔检查吗？ | Personal USDe 轮动复核</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<style>@@CSS@@
+header strong{color:var(--teal)}.sheet h1{font-size:24pt}
+.terminal{background:var(--ink);padding:3mm 5mm;color:#fff;display:flex;justify-content:space-between;align-items:center;margin-top:4.5mm}
+.terminal span{font-size:9.5pt}.terminal b{margin-left:2mm;font:700 15pt Arial,sans-serif;color:#97e0cd}
+.terminal b.loss{color:#fdc09c}
+.negative td:last-child{color:var(--orange);font-weight:bold}
+.fill td:last-child{font-weight:bold;color:var(--orange)}
+</style></head><body>
+<section class="sheet">
+<header><strong>PERSONAL USDe</strong><span>研究简报补篇　 /　 轮动收益复核</span><b>01 / 02</b></header>
+<main><div class="topic">01　/　原模型逐笔归因　　2024.01.01 — 2026.12.27 00:00 UTC</div>
+<h1>4.87% 的年化，<em>有多少能重复？</em></h1>
+<p class="lead">简报第 7 页的 28 天筛选模型，近三年做了 10 个来回。相同的 $5,000 若始终按短券代理计息，终值只少 $64.05。其中 89.34% 来自第一笔 INJ，偏偏这笔缺少当时的现货盘口。</p>
+<div class="terminal"><span>轮动终值<b>$5,763.65</b></span><span>现金终值<b>$5,699.60</b></span><span>净差额<b>+$64.05</b></span></div>
+<figure class="panel"><h2>十笔交易，只有四笔超过同期现金<small>美元，计至同一期末</small></h2>
+@@CONTRIBUTION@@
+<figcaption>把每笔占用的钱按现金利率滚到期末，与退出所得从退出时点滚到期末的金额比较。保持其余交易原数量。六笔负贡献中，有五笔交易本身赚了钱，但赚得不够补偿放弃的利息。</figcaption></figure>
+<h2>把单组用款上限从 90% 缩到 2%<small>各行重新定量，美元</small></h2>
+<table class="slim"><tr><th>上限 / 账户余额</th><th>相对短券的期末差</th><th>每次另付 $1</th><th>闲钱年率少 0.50 个百分点</th></tr>
+<tr><td>90%</td><td>+64.05</td><td>+53.51</td><td>−8.64</td></tr>
+<tr><td>10%</td><td>+6.80</td><td>−3.74</td><td>−75.98</td></tr>
+<tr class="bad"><td>2%</td><td>+1.36</td><td>−9.18</td><td>−82.83</td></tr></table>
+<p class="caption">两项额外压力分别计算，右栏基准仍拿足短券利率。若双方都只能拿较低利率，2% 情景相对可得现金多 $1.71。利率用上一日可得的短券收益率近似，未计税。单组占款只有确实隔离且不可追索时才能视作损失上限。</p>
+<aside><b>该保留的规则</b> 先限定整个风险账户可损失的总金额。换仓前用同一终点比较继续持有、立即退回现金、转入新组合。若优势只靠一笔难验证的交易，保留现金也合理。</aside></main>
+<div class="end"><div class="refs"><p>原模型为 Bybit 线性期现，每 $1 空单另存 $1.55，标记收盘较入场升 30% 时再等 15 分钟。开平价取 15 分钟开盘代理。</p>
+<p>研究报告第 09 节　·　reprice_ledger.csv　·　reprice_accounts.csv　·　[[D21 成交价]] [[D22 标记]] [[R03 资金费]]</p></div>
+<footer><span>公开历史数据　·　未接入账户或实盘　·　历史样本不构成收益承诺</span><b>2026.12.28　/　01</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>PERSONAL USDe</strong><span>研究简报补篇　 /　 轮动收益复核</span><b>02 / 02</b></header>
+<main><div class="topic">02　/　双腿历史盘口与实际成交记录</div>
+<h1>缩到约 $100，<em>七笔仍落后短券</em></h1>
+<p class="lead">固定原时点与数量基准，对 2025、2026 年有完整盘口的七笔重新定价。按原合约入价取约 $100 名义，实际每组占用约 $255。直接盈亏仍为正，计入资金占用后，合计落后 $3.31。</p>
+<div class="terminal"><span>实结资金费<b>+$6.05</b></span><span>基差及手续费<b class="loss">−$4.64</b></span><span>直接合计<b>+$1.41</b></span></div>
+<h2>原定时点后 3 秒，按量逐档重估<small>美元，每方向另加 5 bp 让价</small></h2>
+<table class="slim fill"><tr><th>标的</th><th>资金费</th><th>基差含让价</th><th>手续费</th><th>直接盈亏</th><th>相对现金期末差</th></tr>
+@@EXECUTIONS@@
+</table>
+<p class="caption">现货费 10 bp，永续 5.5 bp，买现货预留扣币手续费。结算前后 5 秒，费用归属可能不同。按不利与有利两端复算，合计落后约 $3.33 至 $3.25。</p>
+<h2>再改时点、金额与留在盘口的数量<small>相对现金的合计期末差，美元</small></h2>
+<table class="slim"><tr><th>同样七笔</th><th>延后 3 秒</th><th>延后 60 秒</th><th>延后 300 秒</th></tr>
+<tr><td>每笔约 $100 名义</td><td>−3.31</td><td>−3.32</td><td>−3.25</td></tr>
+<tr><td>整组占款不超过 $100</td><td>−1.18</td><td>−1.16</td><td>−1.20</td></tr>
+<tr><td>约 $100 名义，不额外让价</td><td>−1.93</td><td>−1.94</td><td>−1.86</td></tr>
+<tr class="bad"><td>约 $100 名义，只剩两成挂量</td><td>−4.43</td><td>−4.68</td><td>−4.43</td></tr></table>
+<aside class="warn"><b>没有补齐最赚钱的年份</b> 80 份逐日档案里，六份 2024 年现货盘口返回 404，涉及 INJ、AXL、POPCAT。延后 3 秒起看一分钟，取两腿进退四个方向中最小的主动成交量的 1%，分别只相当于 $5.55、$0.47、$22.64。逐笔成交不能补全当时的挂单。</aside>
+<p style="margin-top:3mm"><b>金额小的好处</b>　按原数量，3 秒时 ARX 的平空盘前 60 档不够。缩小面值后够了，但净收益仍落后。持续盯市，先扣掉双腿进退成本与利息损耗再判断是否值得换仓。</p></main>
+<div class="end"><div class="refs"><p>事后诊断。时点固定，未按新价格重选或重设预警。盘口可撤，真实单位、排队、成交和到账均未承诺。</p>
+<p>reprice_cases.csv　·　reprice_sources.csv　·　[[D50 订单簿]] [[D49 公开成交]] [[R06 费率]] [[R03 结算时点]]</p></div>
+<footer><span>不能从七笔样本推断长期收益或实际成交概率　·　1 bp = 0.01%</span><b>2026.12.28　/　02</b></footer></div>
+</section></body></html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Personal USDe · 期现对冲研究台</title>
+<style>
+:root{--ink:#132d30;--green:#086e5a;--red:#b34028;--muted:#526568;--line:#d1dad3;--paper:#f4f4ed;--mint:#c0f2cd;--dark:#103438}
+*{box-sizing:border-box}html{scroll-padding-top:70px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.8 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}a{color:var(--green);text-underline-offset:4px}a:hover{color:var(--red)}
+.wrap{width:min(1190px,92%);margin:auto}header{background:var(--dark);color:#fcfff6;padding:24px 0 38px}header .top,.row,.form,nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{border-bottom:1px solid #426060;padding-bottom:17px}.brand{font:bold 21px Georgia,serif;letter-spacing:.3px}.brand b{font:700 12px monospace;color:var(--mint);border:1px solid #93d4ad;padding:4px 7px;margin-right:9px;border-radius:4px}.micro,small,.tiny{font:13px/1.6 Consolas,monospace;letter-spacing:.3px}.micro{color:#b9d9d5}.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center;padding-top:35px}h1{font-size:clamp(30px,3.2vw,48px);line-height:1.34;letter-spacing:-1px}header h1 em{color:var(--mint);font-style:normal}header p{max-width:40em;color:#d4e3df;margin-top:16px;font-size:16px}figure{margin:0;padding:18px 22px;border:1px solid #446365;border-radius:10px;background:#173e41}figcaption{font-size:14px}figcaption b{color:#ffc09d}svg{display:block;width:100%;height:auto;overflow:visible}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}nav .wrap{flex-wrap:nowrap;gap:24px;justify-content:start;overflow:auto;white-space:nowrap;scrollbar-width:thin}nav a{color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;padding:13px 0;display:block}nav a:hover{color:var(--green);box-shadow:inset 0 -3px}
+main{padding-bottom:70px}.stats,.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr);margin:26px 0}.box,.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;min-width:0}.stat{padding:21px 24px}.num{font:600 38px/1.24 Georgia,serif;display:block;letter-spacing:-1px;margin:6px 0}.stat div{font-size:14px;font-weight:600}.note,.stat p,small{font-size:13px;color:var(--muted);line-height:1.7}.gain{color:var(--green)}.loss{color:var(--red)}
+section{margin:40px 0}h2{font-size:25px;line-height:1.4;margin-bottom:15px}h3{font-size:18px;margin-bottom:8px}.tag{letter-spacing:1.4px;color:var(--green);font:bold 12px/1.9 Consolas,monospace}.strip{border-left:4px solid var(--green);padding:12px 18px;background:#e3eee6;font-size:15px}
+.form{justify-content:flex-start;margin:12px 0}label{display:flex;gap:10px;align-items:center;font-size:14px}input,select,button{font:inherit;border:1px solid #a9bfba;border-radius:5px;padding:6px 9px;color:var(--ink);background:white;max-width:100%}input[type=number]{width:96px}input[type=search]{width:145px}input[type=range]{width:100%;margin:2px 0 14px;accent-color:var(--green)}button{cursor:pointer;font-size:14px;padding:7px 14px}button:hover,button.on{background:var(--dark);color:#fff}button:disabled{opacity:.45;cursor:default}.val{font:600 19px Consolas,monospace}output{display:block;margin:12px 0;font-weight:600}.result{padding:14px 18px;border-radius:6px;background:var(--paper);margin:12px 0}.result strong{font:600 26px/1.45 Consolas,monospace}.meter{margin:14px 0 17px}.meter .track{height:12px;width:100%;background:#ecf0ec;border-radius:3px;margin:6px 0;overflow:hidden}.track div{height:100%;background:var(--green)}.track div.neg{background:var(--red)}.meter span{font-size:14px}
+.scroll{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}th,td{padding:10px 14px;border-bottom:1px solid #e2e8e2}th{font-weight:600;background:#e7eee9;position:sticky;top:0}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}tr:hover td{background:#f4faf6}.scroll.limited{max-height:470px}#article{max-width:945px;margin:55px auto 0}#article section{border-top:2px solid var(--ink);padding-top:22px}#article p,#article li{line-height:1.98;margin:.9em 0}#article h3{margin-top:26px}#article p a,#article li a{font-size:14px}#article td:first-child{font-weight:600}#article ul{padding-left:22px}.links{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px}.foot{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8e32;outline-offset:2px}
+@media(max-width:870px){.intro,.stats,.grid{grid-template-columns:1fr}.intro{gap:22px;padding-top:23px}.stats{gap:10px}.stat{padding:15px 18px}.stat .num{font-size:30px}header{padding:15px 0 22px}.row{gap:8px}.box{padding:17px}section{margin:30px 0}.form{gap:9px}h2{font-size:22px}body{font-size:15px}th,td{padding:9px 11px}nav .wrap{gap:18px}.top .micro{font-size:11px}figure{padding:14px}.form label{flex-wrap:wrap}#article{overflow-wrap:anywhere}}
+@media print{nav,button{display:none}.box,.stat,figure,tr{break-inside:avoid}header,figure{background:white;color:#123}header p,header h1 em,.micro{color:#123}.scroll{overflow:visible;max-height:none!important}table{font-size:10px;white-space:normal}td,th{padding:4px}#universe,#bands,#books{display:none}section{margin:20px 0}a{color:inherit}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<div class="top"><span class="brand"><b>Δ</b>Personal USDe</span><span class="micro">2026.12.27　/　公开数据　·　离线研究　·　无交易接口</span></div>
+<div class="intro"><div><h1>高资金费，<br>够付<em>四笔交易成本</em>吗？</h1>
+<p>在 829 个交易所与币种组合中，只有 2.74% 的周样本靠资金费超过了普通用户的四腿吃单手续费。优先检验退出深度和保证金，暂不支持实盘轮动。</p></div>
+<figure><figcaption class="row"><span>USDE / USDT　脱锚窗口</span><b>最低 0.6500</b></figcaption>
+<svg viewBox="0 0 450 145" id="depeg" role="img" aria-label="2025年10月10日 Binance USDE 现货分钟最低价与收盘价"></svg>
+<div class="micro">2025-10-10 UTC　·　Binance　<span style="color:#ffc09d">最低价</span> / <span style="color:#c0f2cd">收盘价</span></div></figure></div>
+</div></header>
+<nav><div class="wrap"><a href="#lab">压力试算</a><a href="#books">四腿成本</a><a href="#universe">资金费筛选</a><a href="#bands">质押率查询</a><a href="#article">深度报告</a><a href="#ch3">交易所</a><a href="#ch6">爆仓防护</a><a href="#files">数据与代码</a></div></nav>
+<main class="wrap">
+<noscript>交互图表需要 JavaScript。下方完整报告可离线阅读。</noscript>
+<div class="stats">
+<div class="stat"><div>固定面板 · 资金费超过四笔手续费</div><span class="num loss">0 / 900</span><p>25 个币 × 3 家 × 12 周，636 个正费率周。</p></div>
+<div class="stat"><div>长尾扩展 · 超费后的下一周</div><span class="num">27 / 46</span><p>计基差、资金费与手续费为正。额外扣 30 bp 后仅 12 个。</p></div>
+<div class="stat"><div>长尾盘口 · 200 USDT 的往返成本</div><span class="num">61.46 bp</span><p>62 组各 4 次快照，两层中位数。约合 1.23 USDT。</p></div>
+</div>
+<p class="strip">研究口径　1 bp = 0.01%。收益分母为单边现货本金，现金缓冲另计。时间窗口和样本不同，不能把今天的盘口代入历史当作真实成交。</p>
+<section id="lab"><div class="tag">01 / STRESS TEST</div><h2>如果空头突然亏损，现金够用吗？</h2>
+<div class="grid"><div class="box"><h3>保证金试算</h3>
+<div class="form"><label>单腿名义额 <input id="principal" type="number" value="100" min="1" max="10000000"></label><label>剩余现金 <input id="cash" type="number" value="150" min="0" max="10000000"></label></div>
+<div class="row"><label for="jump">标记价涨幅</label><span id="jumpText" class="val"></span></div><input type="range" id="jump" min="0" max="400" step="5" value="120">
+<div class="row"><label for="mm">压力维持率</label><span id="mmText" class="val"></span></div><input type="range" id="mm" min="0.5" max="12" step="0.5" value="3">
+<div class="form"><button id="stress100">翻倍并脱离 10%</button><button id="tailrisk">极端尾部</button></div>
+<div id="margin" class="result" aria-live="polite"></div>
+<p class="note">零现货信用，现金按 97% 计，预留标记名义额 1.5% 和初始名义额 1%，要求超过双倍维持额。边界非交易所强平价。金额为 USDT。</p></div>
+<div class="box"><h3>持有多久能覆盖摩擦？</h3><p class="note">Binance 25 币，84 天区间内不重叠窗口。已计入资金费、基差和四笔手续费，另加的摩擦由你设定。</p>
+<div class="form" id="extra"><button class="on" data-cost="0">+ 0 bp</button><button data-cost="10">+ 10 bp</button><button data-cost="30">+ 30 bp</button></div>
+<div id="durations" aria-live="polite"></div>
+<p class="note">柱长是净额为正的样本占比，非预测胜率。每组使用相同历史区间，持有期越长，独立样本越少。</p>
+</div></div></section>
+<section id="books"><div class="tag">02 / LIQUIDITY</div><h2>四腿成本与退出深度</h2>
+<div class="form"><label>样本<select id="group"><option value="core">固定 8 币</option><option value="tail">曾有超费周的 62 组</option></select></label>
+<label>目标 USDT<select id="size"><option>50</option><option selected>200</option><option>500</option><option>2000</option></select></label>
+<label>交易所<select id="bookVenue"><option value="">全部</option><option>OKX</option><option>Bybit</option><option>Binance</option></select></label>
+<label>币名<input type="search" id="bookCoin" placeholder="如 SOL"></label></div>
+<p class="note" id="depthInfo"></p><div class="scroll limited"><table><thead><tr><th>交易所</th><th>币名</th><th>可定价</th><th>入场基差 bp</th><th>往返 bp</th><th>P95 bp</th><th>撤 80% 后 bp</th><th>20 bp 深度倍数</th><th>盘口通过</th></tr></thead><tbody id="depthRows"></tbody></table></div>
+<p class="note">绝大部分列为组内中位数。压力列排除无法完整成交的样本。盘口通过只检查时间、深度、价差和冲击，不代表收益或账户合格。Binance 现货 REST 无交易所时间，全部限制为描述用途。</p></section>
+<section id="universe"><div class="tag">03 / SETTLEMENTS</div><h2>829 组已结算资金费</h2>
+<p class="note">2026-11-29 至 12-27 零点前，四个完整 UTC 周。正数代表空头收款。按恒定名义额累加，未扣手续费。</p>
+<div class="form"><label>搜索币名<input type="search" id="search" placeholder="如 ENA"></label><label>交易所<select id="venue"><option value="">全部</option><option>OKX</option><option>Bybit</option><option>Binance</option></select></label>
+<label>排序<select id="sort"><option value="name">按代码</option><option value="up">累计最高</option><option value="down">累计最低</option><option value="last">最近周最高</option></select></label>
+<label><input type="checkbox" id="high">只看曾超费组合</label></div>
+<div class="scroll"><table><thead><tr><th>币名</th><th>交易所</th><th>11.29 起 bp</th><th>12.06 起</th><th>12.13 起</th><th>12.20 起</th><th>累计 bp</th><th>超费周数</th></tr></thead><tbody id="fundRows"></tbody></table></div>
+<div class="row"><small id="found"></small><div><button id="back">上一页</button> <button id="next">下一页</button></div></div></section>
+<section id="bands"><div class="tag">04 / COLLATERAL</div><h2>查一笔现货能折算多少</h2>
+<div class="form"><label>币名<input list="names" id="asset" type="search" value="SOL" maxlength="18"></label><datalist id="names"></datalist><label>持币数量<input id="units" type="number" value="8000" min="0.00000001" step="any" max="10000000000000"></label></div>
+<div class="grid" id="tierCards"></div><p class="note">按币数分段累加。空白上限显示为 ∞。超过已知表格或缺少币种的部分保守计零。此处假设满足全部资格，实际风控计零。Binance 未取得账户档位，不给推测值。</p></section>
+<div id="article"><div class="tag">05 / RESEARCH REPORT　·　2026.12.27</div><h2>小资金期现对冲研究全文</h2><div class="links"><a href="#ch1">研究判断</a><a href="#ch2">USDe 机制</a><a href="#ch3">交易所比较</a><a href="#ch4">历史检验</a><a href="#ch5">执行与轮动</a><a href="#ch6">压力模型</a><a href="#ch7">代码边界</a></div>
+<!--ARTICLE--></div>
+<section id="files"><h2>复核数据与代码</h2>
+<p>在解压后的项目目录里，双击 <b>paper.cmd</b> 运行离线回放，双击 <b>scan.cmd</b> 查询公开行情。没有下单功能。以下相对链接需保留原目录。</p>
+<div class="links"><a href="README.md">使用说明</a><a href="研究报告.md">Markdown 全文</a><a href="evidence/panel_weekly.csv">固定面板</a><a href="evidence/wide_weekly.csv">扩展样本</a><a href="evidence/binance_hold.csv">持有期路径</a><a href="evidence/tail_forward.csv">长尾次周</a><a href="evidence/core_depth.csv">核心盘口</a><a href="evidence/tail_depth.csv">长尾盘口</a><a href="evidence/collateral_bands.csv">质押阶梯</a><a href="evidence/incident_minutes.csv">脱锚窗口</a><a href="evidence/acceptance.md">验收记录</a></div></section>
+<div class="foot row"><span>Personal USDe　/　仅供研究　·　静态快照　·　不含实时账户信息</span><a href="#top">回到顶部 ↑</a></div>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim().toUpperCase();
+const fmt=(x,n=2)=>x==null?"—":Number(x).toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const el=(name,txt,cls)=>{const node=document.createElement(name);node.textContent=txt;if(cls)node.className=cls;return node};
+function emit(target,items){const tr=document.createElement("tr");for(const x of items)tr.append(el("td",x));target.append(tr)}
+function draw(){
+ const svg=$("depeg"), ns="http://www.w3.org/2000/svg";
+ function shape(type,attrs,text=""){const t=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))t.setAttribute(k,v);t.textContent=text;svg.append(t)}
+ const X=i=>38+i/119*405, Y=x=>10+(1.01-x)*295;
+ for(const line of [1,.85,.65]){
+  shape("line",{x1:38,y1:Y(line),x2:444,y2:Y(line),stroke:"#416465","stroke-dasharray":"4 3"});
+  shape("text",{x:0,y:Y(line)+4,fill:"#bdd8d2","font-size":12},line.toFixed(2));
+ }
+ for(const [series,color] of [[data.lows,"#ffb18a"],[data.closes,"#baf9cc"]]){
+  shape("polyline",{points:series.map((v,i)=>X(i)+","+Y(v)).join(" "),fill:"none",stroke:color,"stroke-width":1.9,"stroke-linejoin":"round"});
+ }
+ const idx=data.lows.indexOf(Math.min(...data.lows));
+ shape("circle",{cx:X(idx),cy:Y(data.lows[idx]),r:4,fill:"#ffc09d"});
+ for(const [x,t] of [[38,"21:00"],[X(idx)-17,"21:54"],[408,"22:59"]])shape("text",{x,y:139,fill:"#c4dcd6","font-size":12},t);
+}
+function stress(){
+ const n=$("principal").valueAsNumber,c=$("cash").valueAsNumber,j=$("jump").valueAsNumber,m=$("mm").valueAsNumber;
+ $("jumpText").textContent="+"+j+"%";$("mmText").textContent=m+"%";
+ const out=$("margin");out.replaceChildren();
+ if(!(n>0&&n<=1e7&&c>=0&&c<=1e7)){out.textContent="请输入正名义额与非负现金，均不超过一千万。";return}
+ const mark=n*(1+j/100),need=mark-n+.015*mark+.01*n+2*mark*m/100,rem=.97*c-need;
+ out.append(el("div","现金须高于 "+fmt(need/.97,4)+" USDT"),el("strong",(rem>1e-9?"缓冲 +":"不足或触线 ")+fmt(rem,2),rem>1e-9?"gain":"loss"));
+}
+function horizons(cost){
+ const out=$("durations");out.replaceChildren();
+ for(const [k,v] of Object.entries(data.paths)){
+  const count=cost===0?v.net.positive:v["minus_"+cost], pct=100*count/v.net.n, net=Number(v.net.median)-cost;
+  const block=el("div","","meter"),row=el("div","","row"),track=el("div","","track"),bar=el("div","",net<0?"neg":"");
+  row.append(el("span",k+" 天 · "+count+" / "+v.net.n+" 为正"),el("span",fmt(pct,1)+"%"));
+  bar.style.width=pct+"%";track.append(bar);
+  block.append(row,track,el("small","中位净额 "+fmt(net)+" bp"));out.append(block);
+ }
+}
+function depth(){
+ const g=$("group").value, rows=data[g][$("size").value].filter(r=>(!val("bookVenue")||r.venue.toUpperCase()===val("bookVenue"))&&r.coin.includes(val("bookCoin")));
+ const out=$("depthRows");out.replaceChildren();
+ for(const r of rows)emit(out,[r.venue,r.coin,r.priced+"/"+r.n,fmt(r.basis_bp),fmt(r.median_bp),fmt(r.p95_bp),fmt(r.stress_bp),fmt(r.depth_x,1),r.clear+"/"+r.n]);
+ const txt=g==="core"?"固定面板 "+data.rounds+" 轮，"+data.begin+" 至 "+data.end+" UTC":"每组四轮，事后选样，仅检验当前流动性";
+ $("depthInfo").textContent=txt+"　·　"+rows.length+" 组　·　撤量后不足 "+rows.reduce((n,r)=>n+r.no_stress,0)+" 次";
+}
+let page=0;
+const beats=r=>r.slice(2,6).filter(v=>v>(r[0]==="Bybit"?31:30)).length;
+function funding(){
+ const rows=data.universe.filter(r=>r[1].includes(val("search"))&&(!val("venue")||val("venue")===r[0].toUpperCase())&&(!$("high").checked||beats(r)>0));
+ const sort=$("sort").value;
+ rows.sort((a,b)=>sort==="up"?b[6]-a[6]:sort==="down"?a[6]-b[6]:sort==="last"?b[5]-a[5]:a[1].localeCompare(b[1]));
+ const out=$("fundRows");out.replaceChildren();
+ for(const r of rows.slice(page*10,page*10+10)){
+  emit(out,[r[1],r[0],...r.slice(2).map(x=>fmt(x)),beats(r)]);
+  out.lastChild.children[6].className=r[6]<0?"loss":"gain";
+ }
+ $("found").textContent=rows.length+" 组 · 第 "+(page+1)+" / "+Math.max(1,Math.ceil(rows.length/10))+" 页";
+ $("back").disabled=page===0;$("next").disabled=page*10+10>=rows.length;
+}
+function bands(){
+ const out=$("tierCards"),q=$("units").valueAsNumber,coin=val("asset");out.replaceChildren();
+ if(!(q>0&&q<=1e13)){out.textContent="请填写有效持币数量";return}
+ for(const [v,t] of Object.entries(data.tiers)){
+  const list=Object.hasOwn(t,coin)?t[coin]:[], box=el("div","","box");box.append(el("h3",v+" · "+coin));
+  if(list.length){
+   const w=list.reduce((s,[a,b,h])=>s+Math.max(0,Math.min(q,b??q)-a)*h,0);
+   box.append(el("div",fmt(w,4)+" 等值 · "+fmt(w/q*100,3)+"%","gain"));
+   const sc=el("div","","scroll limited"),tb=el("table",""),hd=el("thead",""),tr=el("tr",""),body=el("tbody","");
+   for(const title of ["从（币）","到（币）","该段折算率"])tr.append(el("th",title));
+   hd.append(tr);tb.append(hd,body);
+   for(const [l,h,r] of list)emit(body,[l.toLocaleString("en-US",{maximumFractionDigits:8}),h==null?"∞":h.toLocaleString("en-US",{maximumFractionDigits:8}),fmt(r*100,3)+"%"]);
+   sc.append(tb);box.append(sc);
+  }else box.append(el("p","未取得有效阶梯，不计抵押贡献。","loss"));
+  out.append(box);
+ }
+}
+for(const n of new Set(Object.values(data.tiers).flatMap(t=>Object.keys(t))))$("names").append(el("option",n));
+const bind=(ids,f)=>ids.split(" ").forEach(id=>$(id).addEventListener("input",f));
+bind("principal cash jump mm",stress);bind("asset units",bands);bind("group size bookVenue bookCoin",depth);bind("search venue sort high",()=>{page=0;funding()});
+$("back").onclick=()=>{page--;funding()};$("next").onclick=()=>{page++;funding()};
+$("stress100").onclick=()=>{$("jump").value=120;$("mm").value=3;stress()};
+$("tailrisk").onclick=()=>{$("jump").value=260;$("mm").value=5;stress()};
+for(const b of $("extra").children)b.onclick=()=>{for(const k of $("extra").children)k.classList.toggle("on",k===b);horizons(Number(b.dataset.cost))};
+draw();stress();horizons(0);depth();funding();bands();
+</script></body></html>

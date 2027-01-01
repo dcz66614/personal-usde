@@ -1,0 +1,1 @@
+[{"coin":"MNT","category":"inverse","kind":"trade","error":"ValueError('Bybit 10006')","time":1798371007124},{"coin":"UNI","category":"spot","kind":"trade","error":"ValueError('Bybit 10016')","time":1798371297632}]

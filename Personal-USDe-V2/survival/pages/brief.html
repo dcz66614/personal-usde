@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><title>一根针过后，对冲还在吗？ | Personal USDe 研究简报</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<style>@@CSS@@</style></head>
+<body>
+<section class="sheet cover">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>决策摘要　　 /　　 研究版本 02</span><b>01 / 09</b></header>
+<main><div class="topic">独立研究简报  /  2026 年 12 月 28 日</div>
+<h1>一根针过后，<br><em>对冲还在吗？</em></h1><p class="lead">一边买币、一边等量做空，可以抵消一部分价格涨跌。假如空单被提前清算，剩下的现货会独自承受回落。选择策略时，应先算空单能否独立活下来，再算全部本金能拿到多少。</p>
+<figure class="panel">
+<h2>13% 曾经出现，后来与短债只差一线<small>按区间实际秒数折年</small></h2>
+<div class="legend"><span><i></i>sUSDe 份额，以 USDe 计</span><span><i class="orange"></i>美国 13 周国库券滚动代理</span></div>
+@@YEARS@@
+<figcaption>按链上兑换率与此前可得的票据报价计算，未扣成本与税。未质押 USDe 不享有该份额收入。</figcaption>
+</figure>
+<ul>
+<li><strong>01</strong><span><b>不设每日开仓任务。</b> 2026 年至 12 月 26 日，份额折年 4.32%，短券 3.94%。频繁进出很容易吃掉这 0.38 个百分点。</span></li>
+<li><strong>02</strong><span><b>先限制可能损失的总金额。</b> 在 173 个标记翻倍的币日中，11 次首次冲至 1.5 倍和 1.8404 倍压力线发生在同一分钟。提醒无法替代预存抵押。</span></li>
+<li><strong>03</strong><span><b>要排除个人空单清算，就不持有保证金空单。</b> 若愿承担衍生品风险，优先核验足额同币的反向交割，净收益不及现金时放弃。</span></li>
+</ul></main>
+<div class="end"><div class="refs"><p>全文 01–03、06、09　·　realized_periods.csv　·　needle_minutes.csv</p>
+<p>外部来源　[[E01 Ethena]] [[E24 金库]] [[S09 财政部]] [[D05 币安归档]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　01</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>收益拆解　　 /　　 研究版本 02</span><b>02 / 09</b></header>
+<main><div class="topic">01  /  牛熊切换</div>
+<h1>把平台收益换成<em>拿到手的钱</em></h1><p class="lead">33 个完整月中，份额月回报折年达到 13% 的 6 个月全在 2024 年。强涨月的主要优势来自杠杆多头愿付的资金费。份额收益还要受资产配置、分配和释放节奏影响。</p>
+<figure class="panel">
+<h2>高回报集中在初期<small>2024.03 至 2026.11，按每月实际持有期折年</small></h2>
+<div class="legend"><span><i></i>份额回报，深色为 ≥13%</span><span><i class="orange"></i>短券回报，圆点为份额落后月</span></div>
+@@MONTHS@@
+<figcaption>2026 年 2 月与 3 月，实际月回报落后约 0.47 和 2.21 bp。两个月资金费代理折年均低于 1%。</figcaption>
+</figure>
+<h2>强涨时空头收得多，急跌时收入会收缩</h2>
+<p>BTC 涨幅至少 10% 的 8 个月，Bybit 的 BTC、ETH 线性永续资金费简单折年均值为 <b>11.18%</b>。跌幅至少 10% 的 7 个月只有 <b>3.61%</b>。份额折年分别为 11.29% 和 7.31%，差距较小，样本不足以把当月涨跌当作稳定预测。</p>
+<h2>同一批 31 个单月窗口，逐项加入个人成本</h2>
+<table class="slim"><tr><th>从 2024 年 5 月起，独立持有一个月</th><th>落后短券</th><th>整段超额中位数</th></tr>
+<tr><td>按平价兑换，忽略冷却和摩擦</td><td>2 / 31</td><td>+7.93 bp</td></tr>
+<tr><td>按平价兑换，加入历史冷却期</td><td>11 / 31</td><td>+2.30 bp</td></tr>
+<tr><td>再按 Bybit 的 USDe / USDT 价格进出</td><td>12 / 31</td><td>+5.59 bp</td></tr>
+<tr><td>$5,000，每边 3 bp，另加 $1</td><td>19 / 31</td><td>−2.44 bp</td></tr>
+<tr class="bad"><td>$5,000，每边 13 bp，另加 $5</td><td>25 / 31</td><td>−30.50 bp</td></tr></table>
+<p class="caption">1 bp = 0.01 个百分点。USDT 暂按美元处理。窗口可能重叠，历史冷却为 7 天、1 天或零天。</p>
+<aside><b>固定成本会放大损失。</b> 同一费用下，$1,000 有 29 窗落后，$200 有 31 窗落后。</aside></main>
+<div class="end"><div class="refs"><p>全文 02–04　·　realized_months.csv　·　holder_cost_windows.csv　·　wwait_summary.csv</p>
+<p>外部来源　[[E25 金库代码]] [[S11 短券口径]] [[D01 资金费]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　02</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>规模与冲击　　 /　　 研究版本 02</span><b>03 / 09</b></header>
+<main><div class="topic">02  /  两个待验证的解释</div>
+<h1>规模和恐慌，<em>分别解释了什么？</em></h1><p class="lead">大资金很难在小币上安放足够大的仓位。可当杠杆需求消失，许多小币的毛费率也会一起下降。交易所风险则会在特定时点影响价格、赎回和抵押能力。</p>
+<h2>避开 BTC、ETH，还剩多少高费率币种？</h2>
+<table><tr><th>已结毛资金费</th><th>币安 &gt;13%</th><th>币安中位</th><th>Bybit &gt;13%</th><th>Bybit 中位</th></tr>
+<tr class="focus"><td>2024</td><td>127 / 214</td><td>13.72%</td><td>68 / 115</td><td>13.91%</td></tr>
+<tr><td>2025</td><td>0 / 294</td><td>0.67%</td><td>1 / 180</td><td>2.02%</td></tr>
+<tr class="bad"><td>2026 至 12 月 26 日</td><td>1 / 343</td><td>−4.52%</td><td>5 / 254</td><td>−1.37%</td></tr></table>
+<p class="caption">每币覆盖至少 75% 的样本日，要求同名现货、合约与标记等数据。已结费率日均乘 365，相对合约名义金额，未扣任何交易费用。每年成分不同，存在幸存者偏差。</p>
+<h2>协议也会减少基差敞口</h2>
+<p>按治理披露，2026 年 6 月加密基差占背书的约 1%，9 月底 BTC 与 ETH 对冲约占 17%，11 月加密基差约占 9.1%。11 月链上与机构借贷合计约占 62%。利差低时，参与人需要另看借贷风险、资金流动性和收入分配。</p>
+<p>控制年份、BTC 涨跌、费率和质押比后，月初对数供给与份额回报的偏相关约 −0.24。相同框架下，资金费的偏相关约 +0.75。只有 33 个月，资金又会追逐收益，不能把这些系数解释为因果比例。</p>
+<h2>两次恐慌的价格和利率表现不同</h2>
+<table><tr><th>2025 年事件</th><th>Bybit 最低成交</th><th>币安最低成交</th><th>前七天 → 后七天资金费</th></tr>
+<tr><td>2 月 21 日 Bybit 失窃</td><td>0.9543</td><td>样本缺失</td><td>5.66% → 9.19%</td></tr>
+<tr><td>10 月 10 日去杠杆</td><td>0.9207</td><td><b class="warn">0.6500</b></td><td>7.60% → −1.22%</td></tr></table>
+<p class="caption">价格为当地 USDe / USDT 分钟最低成交。费率为 Bybit BTC、ETH 线性合约简单折年，按事件日零点分界。三十日窗口中，二月费率由 5.01% 降至 4.15%，十月由 6.50% 降至 2.39%。</p>
+<aside class="warn"><b>局部折价会先伤害抵押账户。</b> 十月币安最低成交后，按连续五分钟收盘回到 0.995 以上计算，确认恢复用了 88 分钟。平台恢复交易价格并不能撤销已经发生的强平。场内成交价与协议兑付能力须分别核实。</aside>
+<aside><b>研究判断</b> 两次事件足以提示交易所和流动性风险。公开记录无法证明某次失窃导致长期低收益，也无法把收益走低全部归给资金规模。</aside></main>
+<div class="end"><div class="refs"><p>全文 03、05、10　·　events_peg.csv　·　shock_windows.csv　·　binance_linear_coins.csv</p>
+<p>外部来源　[[S01 FBI]] [[S03 失窃复盘]] [[S05 十月事件]] [[E20 治理月报]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　03</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>清算路径　　 /　　 研究版本 02</span><b>04 / 09</b></header>
+<main><div class="topic">03  /  单针压力预算</div>
+<h1>能不能救空单，取决于<em>谁认这份币</em></h1><p class="lead">交易所清算看标记价、账户权益和维持要求。现货在别的交易所涨了，或在同所另一个钱包里，都可能赶不上空单的清算时钟。先按抵押不获认可计算。</p>
+<div class="math">
+<span>每 $1 空单另需稳定币 ≈ max(0, 1.115 × 标记倍数 − 0.99) ÷ 0.97</span>
+<p>维持率 5%，留两倍维持额，退出 1.5%、预扣 1%，稳定保证金有效系数 97%。等号仍不通过。</p>
+</div>
+<h2>本金 $5,000，现货成本等于空单名义<small>留 10% 场外现金，入场预算 15.5 bp</small></h2>
+<table class="slim"><tr><th>标记 / 入场</th><th>另存保证金 / 空单</th><th>空单名义上界</th><th>毛收 13% 对总本金的贡献</th></tr>@@BUDGET@@</table>
+<p class="caption">到 5 倍表示价格上涨 400%。毛贡献未扣实际费用和交易损耗，闲钱利息另计。压力边界不能当作真实强平价。</p>
+<h2>77 个具备起始成交证据的翻倍币日</h2>
+<p>另存一倍稳定保证金，改用单倍维持底线。按同分钟指数最高价也撑不住算“触线”，最低价仍能撑住算“撑过”。两者之间保留未知。</p>
+<table class="slim"><tr><th>当时已被空单账户认可的现货</th><th>模型触线</th><th>顺序未知</th><th>撑过</th></tr>
+<tr><td>0%，包括异所来不及调入</td><td>77</td><td>0</td><td>0</td></tr>
+<tr class="focus"><td>80% 固定</td><td>3</td><td>1</td><td>73</td></tr>
+<tr><td>从触及 1.5 倍起，80% 降至 60%</td><td>6</td><td>3</td><td>68</td></tr>
+<tr><td>100%，估值受上一分钟最低价约束</td><td>3</td><td>0</td><td>74</td></tr></table>
+<aside class="warn"><b>还要设独立损失上限。</b> 如果一次事故只允许损失 $100，已确认无借款、追索和交叉担保，整组占款均可能损失，那么按 5 倍冲击另存 4.73 倍，名义上限就只剩约 $17.45。共同担保池里的多个仓位要合并算。</aside>
+<p class="caption">按事后极端价格选样，不能推算爆仓概率。抵押按当时账户和档位核实，退市按公告时刻截断。</p></main>
+<div class="end"><div class="refs"><p>全文 06、09　·　capital_grid.csv　·　collateral_path_table.csv　·　collateral_path_audit.csv</p>
+<p>外部来源　[[R01 Bybit]] [[R48 OKX]] [[R52 Binance]] [[R39 折算]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　04</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>撤退与预警　　 /　　 研究版本 02</span><b>05 / 09</b></header>
+<main><div class="topic">04  /  一分钟里发生了什么</div>
+<h1>等到确认，<em>现货还能卖多少？</em></h1><p class="lead">2026 年 8 月 9 日，TUT 在 07:10 进入模型触线分钟。假设空单先消失，再比较下一分钟起不同时间的现货卖价。无法从分钟标记倒推出真实强平发生在哪一秒。</p>
+<figure class="panel">
+<h2>币安 TUT 现货，连续 1,000 秒<small>UTC　·　USDT / TUT</small></h2>
+<div class="legend"><span><i></i>逐秒主动卖出均价，缺成交留空</span><span><i class="orange"></i>指定起点后五秒的主动卖出均价</span></div>
+@@TAPE@@
+<figcaption>按成交量扣除主动买入后计算。图中五秒均价按量加权。记录描述已发生成交，不能保证下一笔也有同样的对手盘。</figcaption>
+</figure>
+<table class="slim"><tr><th>相比 07:11:00 晚卖</th><th>15 秒</th><th>60 秒</th><th>5 分钟</th><th>15 分钟</th></tr>
+<tr><td>五秒均价</td><td>0.254540</td><td>0.229772</td><td>0.165213</td><td>0.126264</td></tr>
+<tr class="bad"><td>总资金变化，百分点</td><td>−8.28</td><td>−16.25</td><td>−37.00</td><td>−49.52</td></tr></table>
+<p class="caption">假设空单另存 1.55 倍稳定币，按两腿和费用总占款归一。五分钟时，按较少一段主动卖出量的 1% 估算，面值容量只约 $5.85。该档不能据此声称 $100 可成交。</p>
+<div class="diptych">
+<div><h3>提前报警能覆盖一部分</h3><p>173 个翻倍币日中，将涨幅、速度、参考价格偏离三类指标组合，至少两项满足，等五分钟仍早于触线且有最低成交量证据的有 <b>123</b> 个。该样本按极端结果筛选。</p></div>
+<div><h3>快报也有共同盲区</h3><p>11 次首次达到前收 1.5 倍和 1.8404 倍压力线在同一分钟。另有 51 次在首次触线的分钟收盘前已经回落。只保留最后价会漏掉这类路径。</p></div>
+</div>
+<aside><b>遇到单腿突变</b> 先看仓位、实际成交和挂单是否一致。空单已消失时，剩余现货怕回落。现货先离场时，剩余空单怕继续拉升。两种情况下需要保护的方向相反。</aside></main>
+<div class="end"><div class="refs"><p>全文 09　·　unwind_seconds_tut.csv　·　unwind_seconds_timing.csv　·　needle_warnings.csv</p>
+<p>外部来源　[[D66 现货数据]] [[D67 时间字段]] [[B66 TUT 事件]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　05</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>结构选择　　 /　　 研究版本 02</span><b>06 / 09</b></header>
+<main><div class="topic">05  /  从合约条款降低风险</div>
+<h1>同币足额对冲，<em>先检查币够不够</em></h1><p class="lead">标准反向合约按美元面值计算，使用对应原币结算。足额原币本身就是现货腿。将同一份币重复计入钱包和现货，会虚增安全垫。</p>
+<div class="math">
+<span>初始 F/E 枚币 ＋ 空单盈亏 F × (1/M − 1/E) ＝ <b>F/M 枚币</b></span>
+<p>F 为美元面值，E 为开空价，M 为标记价。币已全部计入、没有费用和借款时，按标记估值仍为 F。交割合约另需确认交割指数、可卖时刻及费用。</p>
+</div>
+<h2>为什么“1 倍反向”仍然会失效</h2>
+<table class="left"><tr><th>路径</th><th>压力结果</th><th>事前核验</th></tr>
+<tr><td>先跌再涨</td><td>价格跌到 5%，按当时名义扣一次 0.5% 负费就会耗掉原来 10% 的币。</td><td>开仓前预存可扣原币，不把未来正费抵掉这笔扣款。</td></tr>
+<tr><td>标记单独暴涨</td><td>标记到 5 倍，现货仅到 1.05 倍。按标记仍值 $1，按现货只值 $0.21。</td><td>按可卖现货和可买回合约的价格另算净值。</td></tr>
+<tr><td>盈利空单被减仓</td><td>先跌至 1/4，空头被减半，再跌至 1/20。模型剩余价值约为初始面值的 60%。</td><td>对账空单张数、仓位模式、两腿数量和 ADL 事件。</td></tr>
+<tr><td>平台或结算受阻</td><td>即使代数对冲成立，资产也可能一时拿不出来。</td><td>按整个场所可能损失的金额限额，不依赖跨所救援。</td></tr></table>
+<h2>用期权或固定收益产品解决哪一部分</h2>
+<p><b>买入看涨。</b> 保护的是约定指数和到期时的上涨风险。空单若先被平掉，期权之后是否赔付取决于结算。Bybit 的 30 天左右、行权价 1.25 倍样本，$5,000 档权利金中位占 2.40%，已超 13% 年率的同期收入。</p>
+<p><b>全额买入保护性看跌或本金凭证 PT。</b> 可进一步研究不用个人保证金空单的路线。必须确认买方全额付清、无追索、账户无连带清算。PT 到期兑付的是约定资产，底层负收益、脱锚与变现成本依然存在。</p>
+<aside class="warn"><b>结构通过后，再查收益。</b> 12 月 27 日核对 4 家平台、16 份 BTC 与 ETH 反向交割合约。按 $100 档毛升水折算，最接近同期限短券的一份仍差约 0.24 个百分点。该轮不值得为了持仓而承担额外风险。</aside></main>
+<div class="end"><div class="refs"><p>全文 06–07、12、14–15　·　erosion_grid.csv　·　call_size.csv　·　curve_terms.csv</p>
+<p>外部来源　[[R04 反向合约]] [[R05 ADL]] [[R20 期权保证金]] [[R33 PT]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　06</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>小账户轮动　　 /　　 研究版本 02</span><b>07 / 09</b></header>
+<main><div class="topic">06  /  每分钟看，买卖可以少做</div>
+<h1>更频繁换仓，<em>最先增加的是成本</em></h1><p class="lead">每次进出涉及买币、卖合约、卖币、买回合约。即使一次完整往返只花名义的 30 bp，按年化 13% 的毛费率也要等约 8.4 天才能覆盖。负费率或逆向基差会再拉长时间。</p>
+<h2>同一组提前退出规则，不同选币频率<small>Bybit 线性期现，初始 $5,000</small></h2>
+<table class="slim"><tr><th>策略</th><th>独立选择数</th><th>不早退的触线数</th><th>早退后折年</th></tr>
+<tr><td>每天追费率</td><td>1,062</td><td>1</td><td>−42.01%</td></tr>
+<tr><td>每 7 天追费率</td><td>151</td><td>2</td><td>−1.91%</td></tr>
+<tr><td>每 7 天追基差</td><td>151</td><td>1</td><td>−6.44%</td></tr>
+<tr><td>每 28 天追费率</td><td>37</td><td>2</td><td>3.14%</td></tr>
+<tr class="focus"><td>每 28 天筛成本与风险</td><td>10</td><td>1</td><td>4.87%</td></tr></table>
+<p class="caption">2024 年初至 2026 年 12 月 26 日，15 分钟数据。每次换手按四笔计。空单另存 1.55 倍。标记收盘较入场升 30% 时再等 15 分钟，用约定开盘价退出。独立触线数和可连续的组合收益是不同统计。</p>
+<figure class="panel">
+<h2>把最后一行拆开，优势只有约 0.39 个百分点<small>年化，以总本金计</small></h2>
+@@BRIDGE@@
+<figcaption>现货费每次 10 bp，合约 5.5 bp。滑点按每次每腿加计。基准为期间短券代理。取掉闲钱利息后，模型绝大部分回报随之消失。</figcaption>
+</figure>
+<h2>从 $5,000 到 $5,763.65，差额来自哪里？</h2>
+<p>闲钱利息 +$602.24，资金费 +$225.72，基差含滑点 −$20.64，手续费 −$43.67。10 个来回中 3 次提前退。延迟四小时处理又会触线。仅十次交易、多个参数对照，结论只够保留为候选。</p>
+<aside><b>真正值得比较的三个方案</b> 在相同终点，分别计算保留现仓、立即退出转现金、退出后换新组合。换仓只能靠未来净增量支付旧仓退出、新仓建立及闲置损耗。已付成本不重复计入。</aside></main>
+<div class="end"><div class="refs"><p>全文 09–11、13　·　m15_summary.csv　·　m15_trades.csv　·　choice_cost_phase.csv</p>
+<p>外部来源　[[R06 费用]] [[D21 成交价]] [[D22 标记价]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　07</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>市场横截面　　 /　　 研究版本 02</span><b>08 / 09</b></header>
+<main><div class="topic">07  /  实际观察跨过零点结算</div>
+<h1>看见了升水，<em>能不能完成一个来回？</em></h1><p class="lead">公开目录从 10 个场所得到 2,732 组平台和代码，涉及 582 个代码。目录重叠无法证明两边是可交割的同一资产。下面把范围收窄到能跟踪连续报价、结算和退出条件的三家平台。</p>
+<div class="hnums">
+<div><b>100</b><span>轮公开扫描<br>每五分钟启动一轮</span></div>
+<div><b>76,925</b><span>条线性组合观察<br>币安、Bybit、OKX</span></div>
+<div><b class="warn">0 / 1,481</b><span>单次实结超过 31 bp<br>17 时至次日零点</span></div>
+</div>
+<h2>$100 的目标金额，连续三次满足才尝试</h2>
+<table class="slim"><tr><th>升水门槛</th><th>高于门槛</th><th>连续区段</th><th>一档量够</th><th>下一轮进入</th><th>退出可算</th></tr>
+<tr><td>10 bp</td><td>1,071</td><td>86</td><td>35</td><td>17</td><td>2</td></tr>
+<tr class="focus"><td>31 bp</td><td>217</td><td>21</td><td>7</td><td>3</td><td>0</td></tr>
+<tr><td>72 bp</td><td>55</td><td>3</td><td>0</td><td>0</td><td>0</td></tr></table>
+<p class="caption">2026 年 12 月 27 日 16:24 至 28 日 00:39 UTC。按同币数量取两腿共同步长，下一轮仍满足才模拟进入。反向价差缩到 5 bp 以内，再等一轮退出，最长约两小时。两端都需要报价和数量。</p>
+<h2>同一个 RUNE，三次都无法靠原记录算完</h2>
+<p>31 bp 档的三次全在币安。两次持有期间断了可用报价，一次观察结束时还没有退出。10 bp 档能算完的两次均在 OKX 的 IRYS，扣四笔交易费用后分别为 −38.33 和 −44.61 bp。其余未知，不按盈亏入账。</p>
+<div class="math"><span>期现差 ＝ <b>指数与本地现货之差</b> ＋ 合约与指数之差</span>
+<p>用同一个现货价格作分母。例子中本地现货 1.000，指数 1.007，合约 1.005。入场看见 +50 bp，实际由本地折价 +70 bp 和合约相对指数 −20 bp 组成。</p></div>
+<p style="margin-top:3mm">在 16:30 至次日 00:30 的独立分钟检查中，RUNE 现货和合约都有成交、收盘价差超过 31 bp 的 290 分钟里，<b>284 分钟合约收盘低于指数</b>。币安零点实结约 −8.54 bp，空头付款。这里用收盘数据解释价格来源，不能当成已成交回报。</p>
+<aside class="warn"><b>不要把几小时样本直接年化。</b> 跨所时，允许时间差由 5 秒放宽到 20 秒，超过 31 bp 的读数由 0 变为 123。可比较的组合也变了，还要核对充提限制和到账时刻。</aside></main>
+<div class="end"><div class="refs"><p>全文 11、16　·　forward_trials.csv　·　rate_events.csv　·　exitcheck_decomposition.csv</p>
+<p>外部来源　[[D01 Bybit]] [[D68 币安]] [[D69 OKX]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　08</b></footer></div>
+</section>
+<section class="sheet">
+<header><strong>@@LOGO@@ PERSONAL USDe</strong><span>交接与边界　　 /　　 研究版本 02</span><b>09 / 09</b></header>
+<main><div class="topic">08  /  给常开虚拟机的值班顺序</div>
+<h1>让 Muse 盯住<em>账户和两条腿</em></h1><p class="lead">最值得实时追踪的是可能破坏对冲的变化。实结收益和换仓价值可以慢些比较。大模型适合整理和复核，不适合承担在一秒内抢救保证金的任务。</p>
+<h2>先验证能看见，再解释机会</h2>
+<table class="left"><tr><th>顺序</th><th>要盯住的事实</th><th>触发后怎么报告</th></tr>
+<tr><td>1　失明</td><td>账户或行情心跳超时、序号缺失、快照与推送不一致。</td><td>写最后可信时刻和失明时长。无法读取的余额或持仓保持未知。</td></tr>
+<tr><td>2　仓位</td><td>空单突然减少、订单成交、净币量改变、自动减仓或清算提示。</td><td>先核两腿实际数量，再看哪边失去保护。成交未确认时保留事件。</td></tr>
+<tr><td>3　抵押</td><td>标记跳升、指数偏离、风险率变化、原币扣费或折算率调低。</td><td>按实际账户方向解释，保留峰值和最近平台报告。价格回落不能证明风险已消失。</td></tr>
+<tr><td>4　市场</td><td>充提暂停、新上市、深度下降、稳定币折价。</td><td>逐币核对公告、可用余额和退出盘。区分本地价格偏离与全市场变动。</td></tr>
+<tr><td>5　收益</td><td>同一币数量、四边报价、实结费率和现金机会成本。</td><td>只有费用和压力都核清才交人工复核。可以整段没有候选。</td></tr></table>
+<h2>本机公开长测的实际缺口</h2>
+<div class="hnums" style="margin-top:2.5mm">
+<div><b>8 h 20 m</b><span>修正后一次正常结束<br>500 次控制台心跳</span></div>
+<div><b class="warn">2.67%</b><span>至少一项数据有缺口<br>或双腿超出时差限制</span></div>
+<div><b class="warn">25.66 s</b><span>最长一次缺口<br>进程可以仍然在线</span></div></div>
+<p class="caption">含启动阶段，来源间有重叠。上次检查结果最多沿用 1.5 秒。较早的一次 90 分钟试验未自行关闭，修正后先通过 12 分钟复试。公开市场长测没有连接持有人的账户。</p>
+<aside><b>交接入口</b> 将独立 Muse 压缩包放入私有 VM，先读《先交给 Muse》。按包内清单核对文件哈希、演练、预览观察范围。账户已获持有人授权，使用本地已有只读权限。启用价差拆分选项可复核第 8 页的折价情形。</aside>
+<p style="margin-top:3mm"><b>交付状态</b>　未在目标 VM 部署，未完成该 VM 的 24 小时验收，未接入真实账户，没有交易或划款路径。所有历史结果仅供研究，不保证收益、预警送达或免于清算。</p></main>
+<div class="end"><div class="refs"><p>全文 17　·　Muse-USDe/先交给Muse.md　·　validation.json　·　价差拆分.md</p>
+<p>外部来源　[[A35 仓位变动]] [[A36 钱包变动]] [[R05 自动减仓]]</p></div>
+<footer><span>公开数据与模拟情景　·　金额为美元等值　·　时间为 UTC</span><b>2026.12.28　/　09</b></footer></div>
+</section>
+</body></html>

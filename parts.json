@@ -1,0 +1,37 @@
+{
+  "filename": "Personal-USDe-V2-20261228.zip",
+  "size": 536582426,
+  "sha256": "67741c7e807c1325fcd9aa66dfeba0122d73b8388729944061169f376f5806d6",
+  "parts": [
+    {
+      "name": "Personal-USDe-V2-20261228.zip.001",
+      "size": 90177536,
+      "sha": "8248d2a83b1dfe2dac9a2aefe19836022d686b01cc7d93df2eae9536bf84a622"
+    },
+    {
+      "name": "Personal-USDe-V2-20261228.zip.002",
+      "size": 90177536,
+      "sha": "2c3e867b86dff79b246d9625fa4d60da022e1510da52bacc27f024a69785bbb8"
+    },
+    {
+      "name": "Personal-USDe-V2-20261228.zip.003",
+      "size": 90177536,
+      "sha": "321b3f11fe5d8e753218ff8acf34844d9da1dab924b613645d27f2609fce9913"
+    },
+    {
+      "name": "Personal-USDe-V2-20261228.zip.004",
+      "size": 90177536,
+      "sha": "8849945701b215a199423fce9b11d6fafd1f6ec03d5e3e789e01177aef19537d"
+    },
+    {
+      "name": "Personal-USDe-V2-20261228.zip.005",
+      "size": 90177536,
+      "sha": "657489b9f609e077d1c07b72e0ac8ef3fb5686737d9bcf2d891b0947acb87250"
+    },
+    {
+      "name": "Personal-USDe-V2-20261228.zip.006",
+      "size": 85694746,
+      "sha": "18814a056a39a6c552a95a80ee5f847703a216375c9a425059c8c310e183fa7c"
+    }
+  ]
+}

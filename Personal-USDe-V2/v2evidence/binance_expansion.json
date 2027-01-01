@@ -1,0 +1,156 @@
+[
+  [
+    {
+      "ref": "B19",
+      "focus": "DGB",
+      "symbols": [
+        "ANT",
+        "DGB",
+        "CTK"
+      ],
+      "published": "2024-03-25 04:40",
+      "one_leg_utc": "2024-04-01",
+      "leg": "linear",
+      "url": "https://www.binance.com/en/support/announcement/detail/ce74360a3fd444b2b35da7186f8dd0ad"
+    },
+    {
+      "ref": "B18",
+      "focus": "BOND",
+      "symbols": [
+        "BOND",
+        "DOCK",
+        "MDX",
+        "POLS"
+      ],
+      "published": "2024-07-08 07:01",
+      "one_leg_utc": "2024-07-22",
+      "leg": "spot",
+      "url": "https://www.binance.com/en/support/announcement/detail/4ffb7170f2f84ce3a06cc0cf1a788c23?hl=en"
+    },
+    {
+      "ref": "B15",
+      "focus": "HIFI",
+      "symbols": [
+        "BAKE",
+        "HIFI",
+        "SLF"
+      ],
+      "published": "2025-09-03 02:59",
+      "one_leg_utc": "2025-09-17",
+      "leg": "spot",
+      "url": "https://www.binance.com/en/support/announcement/detail/b601f1d986ad403b8c667dd0ca17e2e7"
+    }
+  ],
+  [
+    {
+      "ref": "B38",
+      "focus": "REEF",
+      "symbols": [
+        "CVP",
+        "EPX",
+        "FOR",
+        "LOOM",
+        "REEF",
+        "VGX"
+      ],
+      "published": "2024-08-12 07:00",
+      "one_leg_utc": "2024-08-26",
+      "leg": "spot",
+      "url": "https://www.binance.com/en/support/announcement/detail/e2fcd2c945654c8d832395335429403e"
+    },
+    {
+      "ref": "B39",
+      "focus": "STPT",
+      "symbols": [
+        "STPT",
+        "SNT",
+        "MBL",
+        "RAD",
+        "CVX"
+      ],
+      "published": "2024-05-06 05:00",
+      "one_leg_utc": "2024-05-13",
+      "leg": "linear",
+      "url": "https://www.binance.com/en/support/announcement/detail/a58cc13f78a34fbba11f00ff7144e9ee"
+    }
+  ],
+  [
+    {
+      "ref": "B40",
+      "focus": "MATIC",
+      "symbols": [
+        "MATIC"
+      ],
+      "published": "2024-08-28 09:00",
+      "one_leg_utc": "2024-09-04",
+      "leg": "linear",
+      "url": "https://www.binance.com/en/support/announcement/detail/6a6de383727f4659a3050f7982e1620f"
+    },
+    {
+      "ref": "B41",
+      "focus": "AGIX",
+      "symbols": [
+        "AGIX",
+        "OCEAN"
+      ],
+      "published": "2024-06-14 10:30",
+      "one_leg_utc": "2024-06-25",
+      "leg": "linear",
+      "url": "https://www.binance.com/en/support/announcement/detail/e485541c370240adba3929fded74f269"
+    },
+    {
+      "ref": "B42",
+      "focus": "KLAY",
+      "symbols": [
+        "KLAY"
+      ],
+      "published": "2024-10-16 08:00",
+      "one_leg_utc": "2024-10-22",
+      "leg": "linear",
+      "url": "https://www.binance.com/en/support/announcement/detail/f75f933759ee49d0af1dfbce7e32144c"
+    }
+  ],
+  [
+    {
+      "ref": "B43",
+      "focus": "BSW",
+      "symbols": [
+        "ALPHA",
+        "BSW",
+        "KMD",
+        "LEVER",
+        "LTO"
+      ],
+      "published": "2025-06-26 07:00",
+      "one_leg_utc": "2025-07-04",
+      "leg": "spot",
+      "url": "https://www.binance.com/en/support/announcement/detail/173b2a63c03141009029407ecfebd14a"
+    },
+    {
+      "ref": "B44",
+      "focus": "GAL",
+      "symbols": [
+        "GAL"
+      ],
+      "published": "2024-07-05 02:00",
+      "one_leg_utc": "2024-07-11",
+      "leg": "linear",
+      "url": "https://www.binance.com/en/support/announcement/detail/27449abd481b473493b9c058350b4e2e"
+    },
+    {
+      "ref": "B45",
+      "focus": "KEY",
+      "symbols": [
+        "GFT",
+        "IRIS",
+        "KEY",
+        "OAX",
+        "REN"
+      ],
+      "published": "2024-11-26 08:30",
+      "one_leg_utc": "2024-12-03",
+      "leg": "linear",
+      "url": "https://www.binance.com/en/support/announcement/detail/131b75b63a71490393034f36de70c92c?hl=en"
+    }
+  ]
+]

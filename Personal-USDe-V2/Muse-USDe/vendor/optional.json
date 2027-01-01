@@ -1,0 +1,26 @@
+[
+  {
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "source": "https://pypi.org/pypi/PyJWT/2.15.1/json",
+    "wheels": 1
+  },
+  {
+    "name": "cryptography",
+    "version": "51.0.1",
+    "source": "https://pypi.org/pypi/cryptography/51.0.1/json",
+    "wheels": 61
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "source": "https://pypi.org/pypi/cffi/2.1.1/json",
+    "wheels": 99
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12",
+    "source": "https://pypi.org/pypi/pycparser/3.12/json",
+    "wheels": 1
+  }
+]
